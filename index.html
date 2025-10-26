@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fauna Endémica de Chile — 14 Fichas con QR</title>
+  <meta name="description" content="Sitio con 14 fichas de animales (temática selvática/verde) y códigos QR únicos para cada ficha." />
+
+  <style>
+    :root{
+      --bg:#0b1f15; --bg2:#123425; --leaf:#2fb171; --accent:#f9f871;
+      --text:#f3fff8; --muted:#c7f0d8; --card:#14482e; --chip:#0b2c1a; --ring:#36d399;
+      --fun:#ffb300; --fun2:#9cdbff;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family: 'Trebuchet MS', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Inter, Arial, sans-serif;background:
+      radial-gradient(60% 40% at 0% 0%, #0e2a1b 0%, transparent 60%),
+      radial-gradient(60% 40% at 120% 10%, #0a2b1a 0%, transparent 60%),
+      linear-gradient(180deg, var(--bg), #0a1b13);
+      color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:24px}
+    header{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:24px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:12px;background:
+      radial-gradient(100% 100% at 30% 30%, #2fb171 0%, #155d36 45%, #0b3320 100%);
+      box-shadow:0 8px 30px rgba(0,0,0,.35); position:relative; overflow:hidden}
+    .logo:after{content:"";position:absolute;inset:-20px; background:
+      url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><g fill="%232fb171" opacity="0.25"><path d="M60 40c20 0 30 20 30 30s-10 30-30 30-30-20-30-30 10-30 30-30z"/></g></svg>') repeat}
+    h1{font-size:clamp(22px,3.6vw,36px);margin:0;letter-spacing:.3px}
+    .subtitle{font-size:13px;color:var(--muted)}
+    .search{flex:1;max-width:460px}
+    .search input{width:100%;padding:12px 14px;border-radius:14px;border:2px dashed #1e6140;background:var(--bg2);color:var(--text);outline:none}
+    .search input:focus{box-shadow:0 0 0 4px var(--ring)}
+    nav .chip{display:inline-flex;gap:8px;align-items:center;background:var(--chip);border:1px solid #1b4d30;color:var(--muted);padding:8px 10px;border-radius:999px;font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .card{background:
+      linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0)),
+      var(--card);
+      border:2px solid #226243;border-radius:22px;overflow:hidden;
+      box-shadow:0 16px 32px rgba(0,0,0,.25);transition:.25s transform ease,.25s box-shadow ease; position:relative}
+    .card:before{content:""; position:absolute; inset:0; background:
+      radial-gradient(140px 100px at -10% 120%, #09341f 0%, transparent 60%),
+      radial-gradient(180px 120px at 110% 0%, #1c5c36 0%, transparent 58%),
+      radial-gradient(160px 90px at 80% 130%, #0c3c23 0%, transparent 60%);
+      pointer-events:none; opacity:.6}
+    .card:hover{transform:translateY(-4px) rotate(-.2deg);box-shadow:0 20px 38px rgba(0,0,0,.3)}
+    .thumb{height:150px;background:#0f3a22 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120"><g fill="%232fb171" opacity=".22"><path d="M40 60c24-14 50 16 30 36-22 22-54-16-30-36z"/></g></svg>') repeat;border-bottom:1px solid #1f5637; display:flex; align-items:center; justify-content:center}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .card-body{padding:14px}
+    .title{font-weight:800;margin:0 0 4px}
+    .subtitle2{margin:0 0 10px;color:var(--muted);font-size:13px}
+    .tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+    .tag{background:var(--leaf);color:#04351f;font-weight:700;letter-spacing:.2px;font-size:11px;padding:5px 9px;border-radius:999px;border:2px solid #2b7a4b}
+    .cta{display:flex;gap:8px}
+    .btn{flex:1;text-align:center;padding:11px 12px;border-radius:14px;border:2px solid #2d6a4f;background:#1b5e37;color:#f0fff7;cursor:pointer; font-weight:800}
+    .btn.secondary{background:#0b2c1a}
+    .btn:focus-visible{outline:none;box-shadow:0 0 0 4px var(--ring)}
+    .detail{display:grid;gap:20px;grid-template-columns:1.1fr .9fr}
+    .hero{border-radius:22px;background:
+      radial-gradient(210px 140px at 110% -20%, #1c5c36 0%, transparent 60%),
+      radial-gradient(200px 140px at -10% 110%, #0c3c23 0%, transparent 60%),
+      linear-gradient(120deg, #1a5e37, #0f3a22);
+      padding:18px;border:2px solid #22543d}
+    .hero h2{margin:0 0 12px}
+    .hero .bigimg{width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:2px solid #1d5a3a;margin-top:10px}
+    .bigimg img{width:100%;height:100%;object-fit:cover}
+    .qrwrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+    .qrbox{background:#0b2c1a;border:2px dashed #1f5637;border-radius:12px;padding:10px}
+    .meta{display:grid;gap:10px}
+    .meta .row{display:flex;gap:10px}
+    .meta .label{min-width:210px;color:var(--muted);font-weight:700}
+    .prose{line-height:1.7}
+    @media (max-width: 860px){.detail{grid-template-columns:1fr}}
+    footer{margin-top:28px;color:var(--muted);font-size:12px;text-align:center}
+    .leaves{position:fixed; inset:0; pointer-events:none; background:
+      url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><g opacity="0.06"><path fill="%232fb171" d="M60 120c30-40 80-10 70 30-10 40-60 50-80 20-10-14-8-34 10-50z"/><circle fill="%23f9f871" cx="180" cy="60" r="10"/></g></svg>') repeat}
+  </style>
+</head>
+<body>
+  <div class="leaves" aria-hidden="true"></div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Fauna Endémica de Chile</h1>
+          <div class="subtitle">Colegio Arzobispo Crescente Errázuriz</div>
+        </div>
+      </div>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Buscar</label>
+        <input id="q" placeholder="Buscar animal... (ej. zorro)" />
+      </div>
+      <nav>
+      <!--   <span class="chip" title="Cada ficha tiene su propio QR">QR por ficha</span> -->
+      </nav>
+    </header>
+
+    
+    <main id="app">
+   <!--   
+      <section style="margin:8px 0 18px">
+        <div class="card" style="padding:14px">
+          <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+            <div>
+              <strong>¿Necesitas imprimir los QR?</strong>
+              <div style="color:var(--muted);font-size:13px">Descarga una hoja con los 14 códigos QR para pegar en sala.</div>
+            </div>
+            <button id="dl-qr" class="btn">Descargar hoja de QR (PNG)</button>
+          </div>
+        </div>
+      </section> 
+
+      <!-- GRID DE FICHAS (escritas a mano) -->
+      <section class="grid" id="grid">
+        <!-- 1 -->
+        <article class="card" data-name="Zorro chilote (Zorro de Darwin)" data-cientifico="Lycalopex fulvipes">
+          <div class="thumb" aria-hidden="true">
+            <img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Zorro%20de%20Darwin.jpg?width=1600">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Zorro chilote (Zorro de Darwin)</h3>
+            <p class="subtitle2"><em>Lycalopex fulvipes</em></p>
+            <div class="tags">
+              <span class="tag">En Peligro de Extinción</span>
+              <span class="tag">Hábitat: Zona Sur</span>
+            </div>
+            <div class="cta">
+              <a class="btn" href="zorro-de-darwin.html">Ver ficha</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="card" data-name="Tucúquere" data-cientifico="Bubo magellanicus">
+          <div class="thumb" aria-hidden="true">
+            <img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bubo%20magellanicus.jpg?width=1600">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Tucúquere</h3>
+            <p class="subtitle2"><em>Bubo magellanicus</em></p>
+            <div class="tags">
+              <span class="tag">Preocupación Menor (LC)</span>
+              <span class="tag">Hábitat: Zona Norte</span>
+            </div>
+            <div class="cta">
+              <a class="btn" href="tucuquere.html">Ver ficha</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="card" data-name="Martín pescador grande" data-cientifico="Megaceryle torquata">
+          <div class="thumb" aria-hidden="true">
+            <img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Megaceryle%20torquata-Ringed%20Kingfisher.jpg?width=1600">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Martín pescador</h3>
+            <p class="subtitle2"><em>Megaceryle torquata</em></p>
+            <div class="tags">
+              <span class="tag">Preocupación Menor (LC)</span>
+              <span class="tag">Hábitat: Zona Sur</span>
+            </div>
+            <div class="cta">
+              <a class="btn" href="martin-pescador.html">Ver ficha</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="card" data-name="Loro choroy" data-cientifico="Enicognathus leptorhynchus">
+          <div class="thumb" aria-hidden="true">
+            <img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Enicognathus%20leptorhynchus%20en%20Chilo%C3%A9.JPG?width=1600">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Loro choroy</h3>
+            <p class="subtitle2"><em>Enicognathus leptorhynchus</em></p>
+            <div class="tags">
+              <span class="tag">Preocupación Menor (LC)</span>
+              <span class="tag">Hábitat: Zona Centro-sur</span>
+            </div>
+            <div class="cta">
+              <a class="btn" href="loro-choroy.html">Ver ficha</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="card" data-name="Cóndor andino" data-cientifico="Vultur gryphus">
+          <div class="thumb" aria-hidden="true">
+            <img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/C%C3%B3ndor%20Andino.jpg?width=1600">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Cóndor andino</h3>
+            <p class="subtitle2"><em>Vultur gryphus</em></p>
+            <div class="tags">
+              <span class="tag">Vulnerable (VU)</span>
+              <span class="tag">Hábitat: Zona Centro y Sur</span>
+            </div>
+            <div class="cta">
+              <a class="btn" href="condor.html">Ver ficha</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="card" data-name="Huemul" data-cientifico="Hippocamelus bisulcus">
+          <div class="thumb" aria-hidden="true">
+            <img loading="lazy" alt="" src="img\Huemul.jpg">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Huemul</h3>
+            <p class="subtitle2"><em>Hippocamelus bisulcus</em></p>
+            <div class="tags">
+              <span class="tag">En Peligro de extinción</span>
+              <span class="tag">Hábitat: Zona Sur</span>
+            </div>
+            <div class="cta">
+              <a class="btn" href="huemul-1.html">Ver ficha</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="card" data-name="Pato vapor de Chiloé" data-cientifico="Tachyeres pteneres">
+          <div class="thumb" aria-hidden="true">
+            <img loading="lazy" alt="" src="img\pato vapor de chile 1.jpg">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Pato vapor de Chiloé - Tachyeres pteneres</h3>
+            <p class="subtitle2"><em>Tachyeres pteneres</em></p>
+            <div class="tags">
+              <span class="tag">Preocupación Menor (LC)</span>
+              <span class="tag">Hábitat: Zona Sur</span>
+            </div>
+            <div class="cta">
+              <a class="btn" href="pato-vapor-de-chiloe.html">Ver ficha</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article class="card" data-name="Puma" data-cientifico="Puma concolor">
+          <div class="thumb" aria-hidden="true">
+            <img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Puma%20concolor.jpg?width=1600">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Puma de la Patagonia</h3>
+            <p class="subtitle2"><em>Puma concolor</em></p>
+            <div class="tags">
+              <span class="tag">Preocupación Menor (LC)</span>
+              <span class="tag">Hábitat: Zona Sur</span>
+            </div>
+            <div class="cta">
+              <a class="btn" href="puma.html">Ver ficha</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9 -->
+        <article class="card" data-name="Pudú" data-cientifico="Pudu puda">
+          <div class="thumb" aria-hidden="true">
+            <img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pud%C3%BA%20%28Pudu%20puda%29.jpg?width=1600">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Pudú</h3>
+            <p class="subtitle2"><em>Pudu puda</em></p>
+            <div class="tags">
+              <span class="tag">Casi Amenazado (NT)</span>
+              <span class="tag">Hábitat: Zona Sur</span>
+            </div>
+            <div class="cta">
+              <a class="btn" href="pudu.html">Ver ficha</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10 -->
+        <article class="card" data-name="Ranita de Darwin" data-cientifico="Rhinoderma darwinii">
+          <div class="thumb" aria-hidden="true">
+            <img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ranita%20de%20Darwin%20%28Rhinoderma%20darwinii%29.jpg?width=1600">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Ranita de Darwin</h3>
+            <p class="subtitle2"><em>Rhinoderma darwinii</em></p>
+            <div class="tags">
+              <span class="tag">En Peligro de Extinción</span>
+              <span class="tag">Hábitat: Zona Sur</span>
+            </div>
+            <div class="cta">
+              <a class="btn" href="ranita-de-darwin.html">Ver ficha</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 11 -->
+        <article class="card" data-name="Chinchilla" data-cientifico="Chinchilla lanigera">
+          <div class="thumb" aria-hidden="true">
+            <img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Chinchilla%20lanigera.jpg?width=1600">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Chinchilla</h3>
+            <p class="subtitle2"><em>Chinchilla lanigera</em></p>
+            <div class="tags">
+              <span class="tag">En Peligro de Extinción</span>
+              <span class="tag">Hábitat: Zona Norte</span>
+            </div>
+            <div class="cta">
+              <a class="btn" href="chinchilla.html">Ver ficha</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 12 -->
+        <article class="card" data-name="Vicuña" data-cientifico="Vicugna vicugna">
+          <div class="thumb" aria-hidden="true">
+            <img loading="lazy" alt="" src="img\Vicuña 1.webp">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Vicuña</h3>
+            <p class="subtitle2"><em>Vicugna vicugna</em></p>
+            <div class="tags">
+              <span class="tag">Preocupación Menor (LC)</span>
+              <span class="tag">Hábitat: Zona norte</span>
+            </div>
+            <div class="cta">
+              <a class="btn" href="vicuna.html">Ver ficha</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 13 -->
+        <article class="card" data-name="Chuncho (búho pigmeo austral)" data-cientifico="Glaucidium nana">
+          <div class="thumb" aria-hidden="true">
+            <img loading="lazy" alt="" src="img\chuncho 2.jpg">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Chuncho (búho pigmeo austral)</h3>
+            <p class="subtitle2"><em>Glaucidium nana</em></p>
+            <div class="tags">
+              <span class="tag">Preocupación Menor (LC)</span>
+              <span class="tag">Hábitat: Zona centro y Sur</span>
+            </div>
+            <div class="cta">
+              <a class="btn" href="chuncho.html">Ver ficha</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 14 -->
+        <article class="card" data-name="Loro tricahue" data-cientifico="Cyanoliseus patagonus bloxami">
+          <div class="thumb" aria-hidden="true">
+            <img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Tricahue%20chileno%20-%20Cyanoliseus%20patagonus%20bloxami.jpg?width=1600">
+          </div>
+          <div class="card-body">
+            <h3 class="title">Loro tricahue</h3>
+            <p class="subtitle2"><em>Cyanoliseus patagonus bloxami</em></p>
+            <div class="tags">
+              <span class="tag">En Peligro de Extinción</span>
+              <span class="tag">Hábitat: Zona Centro</span>
+            </div>
+            <div class="cta">
+              <a class="btn" href="loro-tricahue.html">Ver ficha</a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>© Sitio educativo - CACE.</footer>
+  </div>
+
+  <!-- JS mínimo: búsqueda y descarga de hoja de QR. Las fichas NO se generan con funciones. -->
+  <script>
+    // Filtrado por búsqueda (usa el texto de cada tarjeta manual)
+    const input = document.getElementById('q');
+    const cards = Array.from(document.querySelectorAll('#grid .card'));
+    function filtrar(){
+      const q = (input.value || '').toLowerCase();
+      cards.forEach(c=>{
+        const name = (c.dataset.name || '').toLowerCase();
+        const cient = (c.dataset.cientifico || '').toLowerCase();
+        c.style.display = (!q || name.includes(q) || cient.includes(q)) ? '' : 'none';
+      });
+    }
+    input.addEventListener('input', filtrar);
+
+    // Generar hoja PNG con QR a partir de los href de cada tarjeta manual
+    document.getElementById('dl-qr').addEventListener('click', async ()=>{
+      const items = cards.map(c=>{
+        const name = c.querySelector('.title')?.textContent?.trim() || 'Ficha';
+        const href = c.querySelector('.btn')?.href || location.href;
+        return {name, href};
+      });
+
+      const canvas = document.createElement('canvas');
+      const size = 220, pad=20;
+      canvas.width = size * 3 + pad * 4;
+      const rows = Math.ceil(items.length/3);
+      canvas.height = rows * size + (rows+1)*pad + 80;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#0b1f15'; ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle = '#f9f871';
+      ctx.font = 'bold 22px system-ui';
+      ctx.fillText('Códigos QR — Fauna Endémica de Chile', pad, 42);
+      ctx.font = '13px system-ui';
+      ctx.fillStyle = '#c7f0d8';
+      ctx.fillText('Escanea para abrir la ficha correspondiente', pad, 66);
+
+      for(let i=0;i<items.length;i++){
+        const a = items[i];
+        const col = i % 3; const row = Math.floor(i/3);
+        const x = pad + col*(size+pad); const y = 80 + pad + row*(size+pad);
+        const img = new Image(); img.crossOrigin = 'anonymous';
+        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(a.href)}`;
+        await new Promise(res=>{ img.onload=res; img.onerror=res; });
+        ctx.drawImage(img, x, y, size, size);
+        ctx.fillStyle = '#f3fff8'; ctx.font='bold 14px system-ui';
+        ctx.fillText(a.name, x, y+size+16);
+      }
+
+      const link = document.createElement('a');
+      link.download = 'QR_fichas-fauna.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  </script>
+</body>
+</html>
